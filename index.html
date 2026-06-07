@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treinamento 07 — PMES Soldado 2026 | Tropa de Elite</title>
+<style>
+:root{
+  --preto:#07080a;--preto2:#0f1114;--preto3:#181b1f;
+  --ouro:#c9a227;--ouro2:#e0c97a;--ouro3:#c9a22722;
+  --vermelho:#c0392b;--verm2:#e74c3c;--verm3:#c0392b22;
+  --verde:#27ae60;--verde2:#7dcea0;--verde3:#27ae6022;
+  --azul:#2980b9;--cinza:#aaa;--branco:#f0f0f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--preto);color:var(--branco);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65;font-size:15px;min-height:100vh}
+a{color:var(--ouro);text-decoration:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--preto2)}::-webkit-scrollbar-thumb{background:var(--ouro);border-radius:3px}
+
+/* ── HEADER FIXO ── */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(7,8,10,.96);border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;backdrop-filter:blur(8px)}
+#topbar .logo{color:var(--ouro);font-weight:800;font-size:.95em;letter-spacing:1px;text-transform:uppercase}
+#topbar .nav{display:flex;gap:6px;flex-wrap:wrap}
+#topbar .nav button{background:none;border:none;color:#ccc;cursor:pointer;font-size:.75em;padding:5px 9px;border-radius:5px;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+#topbar .nav button:hover{background:var(--ouro3);color:var(--ouro)}
+#topbar .nav button.active{background:var(--ouro3);color:var(--ouro);border-bottom:2px solid var(--ouro)}
+.btn-turma-top{background:var(--vermelho)!important;color:#fff!important;border-radius:6px!important;font-weight:700!important;font-size:.72em!important;padding:5px 10px!important;animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4)}50%{box-shadow:0 0 0 6px rgba(192,57,43,0)}}
+
+/* ── BOTÃO FLUTUANTE ── */
+#btn-float{position:fixed;bottom:20px;right:16px;z-index:800;background:var(--vermelho);color:#fff;font-weight:700;font-size:.75em;padding:11px 16px;border-radius:30px;cursor:pointer;box-shadow:0 4px 20px rgba(192,57,43,.5);animation:pulse-red 2s infinite;border:none;max-width:220px;text-align:center;line-height:1.3;display:block}
+
+/* ── SCREENS ── */
+.screen{display:none;padding:70px 16px 100px;max-width:860px;margin:0 auto}
+.screen.active{display:block}
+
+/* ── HERO ── */
+#screen-hero{text-align:center;padding-top:90px}
+.hero-badge{display:inline-block;background:var(--verm3);border:1px solid var(--vermelho);color:var(--vermelho);font-size:.72em;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.hero-title{font-size:2em;font-weight:900;color:var(--ouro);line-height:1.2;margin-bottom:8px;text-shadow:0 2px 20px rgba(201,162,39,.3)}
+.hero-sub{color:#ccc;font-size:.95em;margin-bottom:6px}
+.hero-banca{color:var(--ouro2);font-size:.85em;font-weight:600;margin-bottom:28px}
+.hero-cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.hero-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:10px;padding:14px 20px;min-width:130px;flex:1}
+.hero-card .hc-num{color:var(--ouro);font-size:1.6em;font-weight:900}
+.hero-card .hc-label{color:#aaa;font-size:.75em;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.hero-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.hero-module{background:var(--preto3);border:1px solid #282828;border-radius:10px;padding:14px 16px;flex:1;min-width:200px;max-width:260px;text-align:left;cursor:pointer;transition:all .25s}
+.hero-module:hover{border-color:var(--ouro);background:#1a1d22;transform:translateY(-2px)}
+.hero-module .hm-num{color:var(--ouro);font-size:.72em;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.hero-module .hm-title{color:var(--branco);font-size:.88em;font-weight:700;line-height:1.35}
+.hero-module .hm-desc{color:#888;font-size:.77em;margin-top:4px}
+.btn-start{background:var(--ouro);color:#000;font-weight:800;padding:14px 36px;border-radius:8px;cursor:pointer;border:none;font-size:1em;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;display:inline-block;margin-bottom:14px}
+.btn-start:hover{background:var(--ouro2);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,162,39,.35)}
+.btn-cta-hero{display:block;margin:0 auto 8px;background:var(--vermelho);color:#fff;font-weight:700;padding:12px 28px;border-radius:8px;cursor:pointer;border:none;font-size:.88em;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;animation:pulse-red 2.5s infinite}
+.btn-cta-hero:hover{background:var(--verm2);transform:translateY(-2px)}
+.hero-prog{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:left}
+.prog-label{display:flex;justify-content:space-between;color:#aaa;font-size:.78em;margin-bottom:8px}
+.prog-bar{height:7px;background:#222;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--vermelho),var(--ouro));border-radius:4px;transition:width .5s}
+
+/* ── TÍTULOS DE SEÇÃO ── */
+.sec-title{color:var(--ouro);font-size:1.25em;font-weight:800;margin-bottom:4px;padding-bottom:8px;border-bottom:2px solid var(--ouro3)}
+.sec-sub{color:#888;font-size:.82em;margin-bottom:22px}
+
+/* ── ACCORDION TÓPICOS ── */
+.topic-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tnav-btn{background:var(--preto3);border:1px solid #333;color:#aaa;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.78em;font-weight:600;transition:all .2s;white-space:nowrap}
+.tnav-btn:hover{border-color:var(--ouro);color:var(--ouro)}
+.tnav-btn.done{background:var(--verde3);border-color:var(--verde);color:var(--verde)}
+.topic-card{background:var(--preto2);border:1px solid #232323;border-radius:12px;margin-bottom:12px;overflow:hidden;scroll-margin-top:64px}
+.topic-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;user-select:none;transition:background .2s}
+.topic-head:hover{background:#141619}
+.topic-head-left{display:flex;align-items:center;gap:12px}
+.topic-num{background:var(--ouro);color:#000;font-weight:800;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.88em;flex-shrink:0}
+.topic-title{font-weight:700;font-size:.95em;color:var(--branco)}
+.topic-meta{color:#777;font-size:.75em;margin-top:2px}
+.topic-check{background:var(--verde3);border:1px solid var(--verde);color:var(--verde);border-radius:50%;width:28px;height:28px;display:none;align-items:center;justify-content:center;font-size:1em;flex-shrink:0}
+.topic-check.show{display:flex}
+.topic-arrow{color:#555;font-size:.8em;transition:transform .3s;flex-shrink:0}
+.topic-card.open .topic-arrow{transform:rotate(90deg)}
+.topic-body{display:none;padding:18px 20px;border-top:1px solid #222}
+.topic-card.open .topic-body{display:block}
+.topic-footer{margin-top:20px;padding-top:16px;border-top:1px solid #222;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-mark{background:var(--verde);color:#fff;border:none;padding:8px 20px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.82em;transition:all .2s}
+.btn-mark:hover{background:#219a52}
+.btn-mark.marked{background:#1a5c33;cursor:default}
+
+/* ── ELEMENTOS TEORIA ── */
+h4{color:var(--ouro);font-size:.95em;margin:20px 0 10px;font-weight:700}
+h4:first-child{margin-top:0}
+p{color:#ccc;font-size:.9em;margin-bottom:10px;line-height:1.7}
+ul{list-style:none;padding:0;margin-bottom:12px}
+ul li{color:#ccc;font-size:.88em;padding:4px 0 4px 18px;position:relative;line-height:1.6}
+ul li::before{content:"→";position:absolute;left:0;color:var(--ouro);font-weight:700}
+strong{color:var(--branco);font-weight:700}
+em{color:var(--ouro2);font-style:italic}
+
+.ouro-box{background:var(--ouro3);border-left:4px solid var(--ouro);border-radius:0 8px 8px 0;padding:13px 16px;margin:12px 0;font-size:.88em;color:#ddd;line-height:1.7}
+.ouro-box .bizu-tag{background:var(--ouro);color:#000;font-weight:700;font-size:.78em;padding:2px 10px;border-radius:12px;margin-right:8px;white-space:nowrap;display:inline-block;margin-bottom:4px}
+.destaque-box{background:var(--verm3);border-left:4px solid var(--vermelho);border-radius:0 8px 8px 0;padding:13px 16px;margin:12px 0;font-size:.88em;color:#ddd;line-height:1.7}
+.destaque-box .pegadinha-tag{background:var(--vermelho);color:#fff;font-weight:700;font-size:.75em;padding:2px 10px;border-radius:12px;margin-right:6px;white-space:nowrap;display:inline-block;margin-bottom:4px}
+.verde-box{background:var(--verde3);border-left:4px solid var(--verde);border-radius:0 8px 8px 0;padding:13px 16px;margin:12px 0;font-size:.88em;color:#ddd;line-height:1.7}
+
+/* tabelas */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88em}
+.tbl thead tr{background:var(--ouro);color:#000}
+.tbl th{padding:10px 12px;text-align:left;border:1px solid #555;font-weight:700}
+.tbl td{padding:9px 12px;border:1px solid #333;color:#ddd}
+.tbl tbody tr:nth-child(odd){background:#1a1d22}
+.tbl tbody tr:nth-child(even){background:var(--preto2)}
+.tbl .td-ouro{color:var(--ouro);font-weight:700}
+.tbl .td-verde{color:var(--verde);font-weight:700}
+.tbl .td-verm{color:var(--verm2);font-weight:700}
+
+/* cards de comparação / fluxo */
+.compare-grid{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.cmp-card{flex:1;min-width:190px;border-radius:10px;padding:14px}
+.cmp-card.verde{background:var(--verde3);border:2px solid var(--verde)}
+.cmp-card.verm{background:var(--verm3);border:2px solid var(--vermelho)}
+.cmp-card.ouro{background:var(--ouro3);border:2px solid var(--ouro)}
+.cmp-card.azul{background:#2980b922;border:2px solid var(--azul)}
+.cmp-card .cmp-title{font-weight:700;font-size:.88em;margin-bottom:6px}
+.cmp-card.verde .cmp-title{color:var(--verde)}
+.cmp-card.verm .cmp-title{color:var(--verm2)}
+.cmp-card.ouro .cmp-title{color:var(--ouro)}
+.cmp-card.azul .cmp-title{color:#5dade2}
+.cmp-card p,.cmp-card ul li{font-size:.84em;color:#ccc}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.step{display:flex;align-items:flex-start;gap:12px;background:var(--preto3);border:1px solid #2a2a2a;border-radius:8px;padding:11px 14px}
+.step-n{background:var(--ouro);color:#000;font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.88em}
+.step-n.verm{background:var(--vermelho);color:#fff}
+.step-n.verde{background:var(--verde);color:#fff}
+.step p{margin:0;font-size:.88em;color:#ddd}
+
+/* portos */
+.porto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.porto-card{background:var(--preto3);border:1px solid #2a2a2a;border-radius:10px;padding:13px 14px}
+.porto-card .porto-nome{color:var(--ouro);font-weight:700;font-size:.88em;margin-bottom:4px}
+.porto-card .porto-local{color:#aaa;font-size:.75em;margin-bottom:6px}
+.porto-card .porto-spec{color:#ddd;font-size:.82em;line-height:1.5}
+
+/* exportação */
+.export-grid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.exp-card{flex:1;min-width:160px;background:var(--preto3);border-radius:10px;padding:13px;border:1px solid #2a2a2a;text-align:center}
+.exp-card .exp-icon{font-size:2em;margin-bottom:6px}
+.exp-card .exp-title{color:var(--ouro);font-weight:700;font-size:.85em;margin-bottom:4px}
+.exp-card .exp-desc{color:#aaa;font-size:.78em;line-height:1.4}
+.exp-card.nao{border-color:var(--vermelho);background:var(--verm3)}
+.exp-card.nao .exp-title{color:var(--verm2)}
+
+/* CTA inline */
+.cta-inline{background:linear-gradient(135deg,#1a0505,#200808);border:1px solid var(--vermelho);border-radius:10px;padding:18px;margin:24px 0;text-align:center}
+.cta-inline h4{color:var(--verm2);font-size:.9em;margin:0 0 6px}
+.cta-inline p{color:#ccc;font-size:.82em;margin-bottom:12px}
+.btn-cta-inline{background:var(--vermelho);color:#fff;border:none;padding:9px 22px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.82em;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;display:inline-block}
+.btn-cta-inline:hover{background:var(--verm2);transform:translateY(-1px)}
+
+/* ── QUESTÕES ── */
+.q-text-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:10px;margin-bottom:18px;overflow:hidden}
+.q-text-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;background:#13161a}
+.q-text-head span{color:var(--ouro);font-weight:700;font-size:.85em}
+.q-text-head .arrow{color:#666;transition:transform .3s;font-size:.8em}
+.q-text-card.open .q-text-head .arrow{transform:rotate(90deg)}
+.q-text-body{display:none;padding:14px 16px;border-top:1px solid #222}
+.q-text-card.open .q-text-body{display:block}
+.q-text-body p{font-size:.87em;color:#ccc;margin-bottom:8px;line-height:1.75}
+.q-text-body .fonte{color:#666;font-size:.75em;font-style:italic;margin-top:8px}
+
+.q-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:12px;padding:18px;margin-bottom:18px;scroll-margin-top:64px}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.q-num{background:var(--ouro);color:#000;font-weight:800;padding:4px 12px;border-radius:5px;font-size:.82em;white-space:nowrap}
+.q-ano{background:#1e2228;border:1px solid #333;color:#888;padding:3px 10px;border-radius:5px;font-size:.75em}
+.q-banca{background:#1e2228;border:1px solid #333;color:var(--ouro2);padding:3px 10px;border-radius:5px;font-size:.75em;font-weight:600}
+.q-enunciado{color:#ddd;font-size:.9em;margin-bottom:14px;line-height:1.7}
+.q-status{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.qi-indicator,.qp-indicator{font-size:.75em;padding:3px 10px;border-radius:12px;font-weight:600;background:#1a1a1a;border:1px solid #333;color:#666}
+.qi-indicator.ok{background:var(--verde3);border-color:var(--verde);color:var(--verde)}
+.qi-indicator.err{background:var(--verm3);border-color:var(--vermelho);color:var(--verm2)}
+.qp-indicator.ok{background:var(--verde3);border-color:var(--verde);color:var(--verde)}
+.qp-indicator.err{background:var(--verm3);border-color:var(--vermelho);color:var(--verm2)}
+.alts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.alt{background:#141619;border:1px solid #2d2d2d;border-radius:8px;padding:11px 14px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:all .2s;font-size:.88em;color:#ccc;line-height:1.55}
+.alt:hover:not(.bloqueada){border-color:var(--ouro);background:#1a1d22;color:var(--branco)}
+.alt-letra{background:#222;color:var(--ouro);font-weight:700;border-radius:4px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85em;margin-top:1px}
+.alt.correta{background:var(--verde3);border-color:var(--verde);color:var(--branco)}
+.alt.correta .alt-letra{background:var(--verde);color:#fff}
+.alt.errada{background:var(--verm3);border-color:var(--vermelho);color:var(--branco)}
+.alt.errada .alt-letra{background:var(--vermelho);color:#fff}
+.alt.bloqueada{cursor:default;opacity:.85}
+
+/* gabarito */
+.fb-box{display:none;background:var(--preto3);border:1px solid #2a2a2a;border-radius:10px;padding:16px;margin-top:10px}
+.fb-box.show{display:block;animation:fadeIn .35s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fb-row{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start;font-size:.85em}
+.fb-label{background:var(--ouro);color:#000;font-weight:700;padding:3px 10px;border-radius:5px;white-space:nowrap;flex-shrink:0;font-size:.8em;align-self:flex-start;margin-top:1px}
+.fb-text{color:#ccc;line-height:1.65;flex:1}
+.fb-text strong{color:var(--branco)}
+.fb-alt-row{font-size:.83em;color:#bbb;margin-bottom:5px;padding:7px 10px;background:#151515;border-radius:6px;line-height:1.55}
+.fb-alt-row.ok{border-left:3px solid var(--verde);background:var(--verde3)}
+.fb-alt-row.err{border-left:3px solid #555}
+.fb-alts-wrap{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.fbt-box{background:var(--preto3);border:1px solid #2a2a2a;border-radius:10px;padding:14px 16px;margin-top:10px;display:none}
+.fbt-box.show{display:block}
+.fbt-box .fb-row{font-size:.82em}
+
+/* ── REVISÃO ── */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.rev-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:10px;padding:14px;border-top:3px solid var(--ouro)}
+.rev-card h4{font-size:.88em;margin:0 0 8px;color:var(--ouro)}
+.rev-card ul li{font-size:.8em}
+.mem-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.mem-item{background:var(--preto2);border:1px solid #2a2a2a;border-radius:8px;padding:11px 14px;font-size:.85em;color:#ddd;border-left:3px solid var(--ouro);line-height:1.6}
+.mem-item strong{color:var(--ouro)}
+.check-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.check-item{display:flex;align-items:flex-start;gap:8px;font-size:.85em;color:#ccc;padding:7px 10px;background:var(--preto2);border-radius:7px;border:1px solid #222}
+.check-item span{color:var(--verde);font-size:1.1em;flex-shrink:0;margin-top:1px}
+
+/* ── DESEMPENHO ── */
+.desemp-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:12px;padding:20px;margin-bottom:14px;text-align:center}
+.desemp-pct{font-size:3.5em;font-weight:900;color:var(--ouro);line-height:1}
+.desemp-class{font-size:1em;color:#aaa;margin-top:6px;font-weight:600}
+.desemp-bar{height:12px;background:#1a1a1a;border-radius:6px;overflow:hidden;margin:14px 0}
+.desemp-fill{height:100%;background:linear-gradient(90deg,var(--vermelho),var(--ouro),var(--verde));border-radius:6px;transition:width .8s}
+.desemp-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.desemp-stat{flex:1;min-width:90px;background:var(--preto3);border-radius:8px;padding:12px 10px;text-align:center}
+.desemp-stat .ds-num{font-size:1.4em;font-weight:800;color:var(--ouro)}
+.desemp-stat .ds-label{font-size:.72em;color:#aaa;text-transform:uppercase;margin-top:3px}
+.rank-grid{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.rank-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:7px;background:var(--preto3);font-size:.82em}
+.rank-row .rk-pct{color:#666;width:55px;flex-shrink:0;font-weight:700}
+.rank-row .rk-name{color:#ccc;flex:1}
+.rank-row.atual{border:1px solid var(--ouro);background:var(--ouro3)}
+.rank-row.atual .rk-name{color:var(--ouro);font-weight:700}
+.btn-reset{background:transparent;border:1px solid #444;color:#777;padding:8px 20px;border-radius:7px;cursor:pointer;font-size:.8em;transition:all .2s;margin-top:10px}
+.btn-reset:hover{border-color:var(--verm2);color:var(--verm2)}
+
+/* ── TURMA (VENDAS) ── */
+#screen-turma{padding:70px 16px 100px;max-width:860px;margin:0 auto}
+.turma-hero{text-align:center;padding:30px 0;margin-bottom:30px}
+.turma-badge{background:var(--verm3);border:1px solid var(--vermelho);color:var(--verm2);font-size:.72em;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;margin-bottom:16px;animation:pulse-red 2s infinite}
+.turma-title{font-size:1.9em;font-weight:900;color:var(--branco);line-height:1.2;margin-bottom:8px}
+.turma-title span{color:var(--ouro)}
+.turma-sub{color:#aaa;font-size:.9em;max-width:580px;margin:0 auto}
+.dor-box{background:linear-gradient(135deg,#0d0d0d,#141010);border:1px solid #2a2020;border-radius:12px;padding:22px;margin:20px 0;line-height:1.75}
+.dor-box p{color:#ccc;font-size:.9em;margin-bottom:10px}
+.dor-box p:last-child{margin:0}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0}
+.ben-card{background:var(--preto2);border:1px solid #2a2a2a;border-radius:10px;padding:14px;display:flex;align-items:flex-start;gap:10px;border-left:3px solid var(--ouro)}
+.ben-card .ben-icon{font-size:1.4em;flex-shrink:0;margin-top:1px}
+.ben-card .ben-text{font-size:.82em;color:#ccc;line-height:1.5}
+.ben-card .ben-text strong{color:var(--branco);display:block;margin-bottom:2px}
+.para-quem{background:var(--preto2);border:1px solid #2a2a2a;border-radius:10px;padding:18px;margin:16px 0}
+.para-quem ul li{font-size:.87em;color:#ccc;padding:5px 0 5px 20px}
+.preco-box{background:linear-gradient(135deg,#120808,#1a0a0a);border:2px solid var(--vermelho);border-radius:14px;padding:24px;margin:20px 0;text-align:center}
+.preco-de{color:#666;font-size:1em;text-decoration:line-through;margin-bottom:4px}
+.preco-por-label{color:#aaa;font-size:.82em;margin-bottom:4px}
+.preco-valor{color:var(--ouro);font-size:3em;font-weight:900;line-height:1;margin-bottom:6px;text-shadow:0 2px 20px rgba(201,162,39,.3)}
+.preco-forma{color:#aaa;font-size:.82em;margin-bottom:20px}
+.btn-pagar{display:block;background:var(--ouro);color:#000;font-weight:800;padding:15px 30px;border-radius:10px;text-align:center;font-size:1em;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;cursor:pointer;border:none;width:100%;transition:all .2s;font-family:inherit}
+.btn-pagar:hover{background:var(--ouro2);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,162,39,.3)}
+.btn-wpp{display:block;background:#25D366;color:#000;font-weight:800;padding:14px 30px;border-radius:10px;text-align:center;font-size:.95em;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;border:none;width:100%;transition:all .2s;font-family:inherit;margin-bottom:10px}
+.btn-wpp:hover{background:#20ba58;transform:translateY(-2px)}
+.passo-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.passo{display:flex;align-items:flex-start;gap:12px;background:var(--preto2);border:1px solid #2a2a2a;border-radius:8px;padding:12px 14px}
+.passo-n{background:var(--ouro);color:#000;font-weight:800;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.88em}
+.passo p{margin:0;font-size:.86em;color:#ccc;line-height:1.55}
+.urgencia-box{background:linear-gradient(135deg,#0a0808,#140808);border:2px solid var(--vermelho);border-radius:12px;padding:18px;margin:20px 0;text-align:center}
+.urgencia-box .urg-title{color:var(--verm2);font-weight:700;font-size:1em;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.urgencia-box p{color:#ccc;font-size:.87em;line-height:1.7;margin-bottom:8px}
+.btn-final-wrap{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-final-wrap .btn-pagar,.btn-final-wrap .btn-wpp{flex:1;min-width:200px;margin:0;font-size:.85em;padding:13px 16px}
+
+/* ── RESPONSIVO ── */
+@media(max-width:600px){
+  .hero-title{font-size:1.5em}
+  .topic-title{font-size:.88em}
+  #topbar .logo{font-size:.8em}
+  #topbar .nav button{font-size:.68em;padding:4px 7px}
+  .screen{padding:62px 12px 90px}
+  .compare-grid,.export-grid{flex-direction:column}
+  .porto-grid{grid-template-columns:1fr}
+  .turma-title{font-size:1.45em}
+  .preco-valor{font-size:2.4em}
+  #btn-float{font-size:.7em;padding:9px 14px;bottom:14px;right:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     TOPBAR
+════════════════════════════════════════════ -->
+<div id="topbar">
+  <div class="logo">🎖️ T07 — PMES 2026</div>
+  <div class="nav">
+    <button onclick="showScreen('hero')" class="active" id="nav-hero">Início</button>
+    <button onclick="showScreen('teoria')" id="nav-teoria">Teoria</button>
+    <button onclick="showScreen('questoes')" id="nav-questoes">Questões</button>
+    <button onclick="showScreen('revisao')" id="nav-revisao">Revisão</button>
+    <button onclick="showScreen('desempenho')" id="nav-desempenho">Desempenho</button>
+    <button onclick="showScreen('turma')" class="btn-turma-top" id="nav-turma">🔥 Turma</button>
+  </div>
+</div>
+
+<!-- BOTÃO FLUTUANTE -->
+<button id="btn-float" onclick="showScreen('turma')">🔥 ÚLTIMA CHAMADA — TURMA DEFINITIVA</button>
+
+<!-- ═══════════════════════════════════════════
+     TELA 1 — HERO
+════════════════════════════════════════════ -->
+<div id="screen-hero" class="screen active">
+  <div class="hero-badge">🎖️ Tropa de Elite · PMES Soldado 2026</div>
+  <h1 class="hero-title">TREINAMENTO 07<br>Geografia e História do ES</h1>
+  <p class="hero-sub">Formação territorial · Clima · Portos · Agronegócio capixaba</p>
+  <p class="hero-banca">Banca IDECAN · Edital PMES 2026</p>
+
+  <div class="hero-prog">
+    <div class="prog-label"><span>Progresso do Treinamento</span><span id="prog-txt">0 / 10</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="hero-card"><div class="hc-num">3</div><div class="hc-label">Módulos Teóricos</div></div>
+    <div class="hero-card"><div class="hc-num">7</div><div class="hc-label">Questões IDECAN</div></div>
+    <div class="hero-card"><div class="hc-num">~60min</div><div class="hc-label">Tempo estimado</div></div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-module" onclick="showScreen('teoria');scrollTopic(1)">
+      <div class="hm-num">Módulo 01</div>
+      <div class="hm-title">História e Formação Territorial</div>
+      <div class="hm-desc">Colonização, capitais, movimentos operários</div>
+    </div>
+    <div class="hero-module" onclick="showScreen('teoria');scrollTopic(2)">
+      <div class="hm-num">Módulo 02</div>
+      <div class="hm-title">Geografia Física e Demografia</div>
+      <div class="hm-desc">Clima, relevo, população, densidade demográfica</div>
+    </div>
+    <div class="hero-module" onclick="showScreen('teoria');scrollTopic(3)">
+      <div class="hm-num">Módulo 03</div>
+      <div class="hm-title">Economia, Portos e Agronegócio</div>
+      <div class="hm-desc">Complexo portuário e exportações capixabas</div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="showScreen('teoria')">▶ INICIAR TREINAMENTO</button>
+  <br>
+  <button class="btn-cta-hero" onclick="showScreen('turma')">🔥 ÚLTIMA CHAMADA — TURMA DEFINITIVA TROPA DE ELITE PMES</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TELA 2 — TEORIA
+════════════════════════════════════════════ -->
+<div id="screen-teoria" class="screen">
+  <div class="sec-title">📚 Módulo Teórico</div>
+  <p class="sec-sub">3 módulos · Clique para expandir · Marque como concluído ao finalizar</p>
+
+  <div class="topic-nav">
+    <button class="tnav-btn" id="tnav-1" onclick="scrollTopic(1)">M1 · História</button>
+    <button class="tnav-btn" id="tnav-2" onclick="scrollTopic(2)">M2 · Geografia</button>
+    <button class="tnav-btn" id="tnav-3" onclick="scrollTopic(3)">M3 · Economia</button>
+  </div>
+
+  <!-- ╔══════════════════════════════════╗
+       ║  MÓDULO 1 — HISTÓRIA             ║
+       ╚══════════════════════════════════╝ -->
+  <div class="topic-card" id="topic-1">
+    <div class="topic-head" onclick="toggleTopic(1)">
+      <div class="topic-head-left">
+        <div class="topic-num">1</div>
+        <div>
+          <div class="topic-title">História e Formação Territorial do ES</div>
+          <div class="topic-meta">Colonização · Capitais · Primeira República · Movimentos Operários</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="topic-check" id="chk-1">✓</div>
+        <div class="topic-arrow">▶</div>
+      </div>
+    </div>
+    <div class="topic-body">
+
+      <h4>1.1 — Colonização e a Dinâmica das Capitais</h4>
+      <p>O processo de colonização do Espírito Santo esteve diretamente ligado ao sistema de <strong>Capitanias Hereditárias</strong> implementado pela Coroa Portuguesa no século XVI para garantir a posse e exploração do território.</p>
+
+      <!-- Linha do Tempo Visual -->
+      <div style="margin:14px 0;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:flex-start;gap:12px;background:var(--preto3);border:1px solid #2a2a2a;border-radius:8px;padding:12px 14px;">
+          <div style="background:var(--ouro);color:#000;font-weight:800;border-radius:8px;padding:5px 12px;font-size:.82em;flex-shrink:0;white-space:nowrap;">23/05/1535</div>
+          <div style="font-size:.88em;color:#ddd;line-height:1.6;"><strong>Desembarque de Vasco Fernandes Coutinho</strong> no litoral capixaba. Fundou o primeiro núcleo: <em>Vila do Espírito Santo</em> — atual <strong style="color:var(--ouro);">Vila Velha</strong> → <span style="background:var(--ouro3);border:1px solid var(--ouro);color:var(--ouro);padding:1px 8px;border-radius:10px;font-size:.82em;font-weight:700;">1ª Capital</span></div>
+        </div>
+        <div style="padding-left:30px;color:#555;font-size:1.3em">↓</div>
+        <div style="display:flex;align-items:flex-start;gap:12px;background:var(--preto3);border:1px solid #2a2a2a;border-radius:8px;padding:12px 14px;">
+          <div style="background:#555;color:#fff;font-weight:800;border-radius:8px;padding:5px 12px;font-size:.82em;flex-shrink:0;white-space:nowrap;">Motivo</div>
+          <div style="font-size:.88em;color:#ccc;line-height:1.6;">Ataques constantes dos <strong>Goitacazes</strong> (indígenas) e de <strong>piratas/corsários europeus</strong>. A capitania precisava de defesa natural.</div>
+        </div>
+        <div style="padding-left:30px;color:#555;font-size:1.3em">↓</div>
+        <div style="display:flex;align-items:flex-start;gap:12px;background:var(--verde3);border:1px solid var(--verde);border-radius:8px;padding:12px 14px;">
+          <div style="background:var(--verde);color:#fff;font-weight:800;border-radius:8px;padding:5px 12px;font-size:.82em;flex-shrink:0;white-space:nowrap;">1551</div>
+          <div style="font-size:.88em;color:#ddd;line-height:1.6;">Fundação da <em>Vila Nova do Espírito Santo</em> em uma <strong>ilha</strong> — atual <strong style="color:var(--verde);">Vitória</strong> → <span style="background:var(--verde3);border:1px solid var(--verde);color:var(--verde);padding:1px 8px;border-radius:10px;font-size:.82em;font-weight:700;">Capital até hoje</span></div>
+        </div>
+      </div>
+
+      <div class="destaque-box">
+        <span class="pegadinha-tag">⚠️ Pegadinha</span>
+        A banca tenta emplacar <strong>Serra, Cariacica ou outras cidades</strong> como primeira capital. Memorize a ordem: <strong>desembarque no continente (Vila Velha) → insegurança → migração para a ilha (Vitória)</strong>.
+      </div>
+
+      <h4>1.2 — Primeira República (1889–1930) e Movimentos Operários</h4>
+      <p>A força motriz da economia capixaba era o <strong>café</strong>. Para escoar a produção, construíram ferrovias — o que gerou uma numerosa <strong>classe operária</strong>.</p>
+
+      <table class="tbl">
+        <thead><tr><th>Fato</th><th>Detalhe</th></tr></thead>
+        <tbody>
+          <tr><td class="td-ouro">Data da greve</td><td>Novembro de 1908</td></tr>
+          <tr><td class="td-ouro">Localização</td><td>Cercanias de Cachoeiro de Itapemirim</td></tr>
+          <tr><td class="td-ouro">Causa</td><td>Atraso no pagamento de salários</td></tr>
+          <tr><td class="td-ouro">Trabalhadores</td><td>~800 grevistas · comportamento pacífico</td></tr>
+          <tr><td class="td-ouro">Obra em questão</td><td>Construção da Estrada de Ferro Sul do ES</td></tr>
+          <tr><td class="td-ouro">Resposta do Governo</td><td>Solicitou forças federais · Enviou o 20º Batalhão de Infantaria do Rio de Janeiro</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ouro-box">
+        <span class="bizu-tag">🎯 Bizu IDECAN</span>
+        Lema de prova: <strong>"A questão social era tratada como caso de polícia."</strong> Na Primeira República, não existia Ministério do Trabalho (criado só em 1930, com Vargas). Qualquer greve era criminalizada e reprimida com força militar.
+      </div>
+
+      <div class="destaque-box">
+        <span class="pegadinha-tag">⚠️ Armadilha</span>
+        A IDECAN afirma falsamente que os governos da época "buscavam acordos", "negociavam pacificamente" ou usavam "políticas trabalhistas eficazes". Isso é <strong>anacronismo</strong> — erro de época. A regra era a <strong>repressão militar</strong>.
+      </div>
+
+      <div class="topic-footer">
+        <button class="btn-mark" id="btn-t1" onclick="markTopic(1)">✓ Marcar como concluído</button>
+        <span style="color:#666;font-size:.78em">Módulo 1 de 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════╗
+       ║  MÓDULO 2 — GEOGRAFIA            ║
+       ╚══════════════════════════════════╝ -->
+  <div class="topic-card" id="topic-2">
+    <div class="topic-head" onclick="toggleTopic(2)">
+      <div class="topic-head-left">
+        <div class="topic-num">2</div>
+        <div>
+          <div class="topic-title">Geografia Física e Demografia</div>
+          <div class="topic-meta">Clima · Relevo · Matrizes Étnicas · Densidade Demográfica</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="topic-check" id="chk-2">✓</div>
+        <div class="topic-arrow">▶</div>
+      </div>
+    </div>
+    <div class="topic-body">
+
+      <h4>2.1 — Clima Capixaba: Mapa Mental do Brasil</h4>
+      <p>Não decore números isolados. Domine o <strong>Mapa Mental Macro</strong> dos climas para eliminar intrusos nas alternativas.</p>
+
+      <table class="tbl">
+        <thead><tr><th>Região / Clima</th><th>Características</th><th>Validade para o ES?</th></tr></thead>
+        <tbody>
+          <tr><td class="td-verm">Equatorial Úmido</td><td>Exclusivo da Amazônia · chove o ano todo</td><td class="td-verm">❌ NÃO</td></tr>
+          <tr><td class="td-verm">Tropical Semiárido</td><td>Sertão nordestino · Caatinga · seco</td><td class="td-verm">❌ NÃO</td></tr>
+          <tr><td class="td-verm">Subtropical</td><td>Sul do Brasil · abaixo do Trópico de Capricórnio</td><td class="td-verm">❌ NÃO</td></tr>
+          <tr><td class="td-verde"><strong>Tropical Úmido</strong></td><td>Região Sudeste · litoral atlântico · 23°C · &gt;1.400 mm/ano</td><td class="td-verde">✅ ES</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ouro-box">
+        <span class="bizu-tag">🎯 Bizu de Ouro</span>
+        A marca registrada do clima capixaba: as chuvas se concentram no <strong>VERÃO</strong> — responsáveis pelas enchentes e deslizamentos de janeiro/fevereiro. Nunca distribuídas igualmente durante o ano.
+      </div>
+
+      <h4>2.2 — Relevo: O Teto do Espírito Santo</h4>
+
+      <div class="compare-grid">
+        <div class="cmp-card ouro">
+          <div class="cmp-title">🏔️ Pico da Bandeira</div>
+          <ul>
+            <li>Ponto mais alto do ES</li>
+            <li>Aproximadamente <strong>2.892 m</strong> de altitude</li>
+            <li>Localizado na <strong>Serra do Caparaó</strong></li>
+            <li>Fronteira natural entre <strong>ES e Minas Gerais</strong></li>
+          </ul>
+        </div>
+        <div class="cmp-card verm">
+          <div class="cmp-title">⚠️ Atenção: o Pico NÃO está no centro</div>
+          <p>Ele marca a divisa <strong>ES ↔ MG</strong> na região da Serra do Caparaó. A banca pode tentar colocá-lo em locais incorretos.</p>
+        </div>
+      </div>
+
+      <h4>2.3 — Matrizes Étnicas Capixabas</h4>
+
+      <table class="tbl">
+        <thead><tr><th>Grupo Étnico</th><th>Presença no ES</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td class="td-ouro">Indígenas</td><td>Nativos originais</td><td>Goitacazes (resistência à colonização)</td></tr>
+          <tr><td class="td-ouro">Africanos</td><td>Escravizados</td><td>Base da mão de obra colonial</td></tr>
+          <tr><td class="td-ouro">Portugueses</td><td>Pioneiros</td><td>Vasco Fernandes Coutinho (1535)</td></tr>
+          <tr><td class="td-ouro">Italianos</td><td>Forte presença</td><td>Fortíssima influência cultural capixaba</td></tr>
+          <tr><td class="td-ouro">Alemães / Pomeranos</td><td>Destaque colossal</td><td>Pomeranos = grupo de grande destaque no ES</td></tr>
+          <tr><td class="td-verde">Holandeses</td><td>Existiu (séc. XIX)</td><td>Santa Leopoldina e Rio Novo do Sul</td></tr>
+        </tbody>
+      </table>
+
+      <div class="destaque-box">
+        <span class="pegadinha-tag">⚠️ Pegadinha</span>
+        A presença de <strong>holandeses</strong> pode parecer invenção da banca — mas existiu de verdade. Use a tática da eliminação: se você tem certeza sobre itens I e III, deixe o item "duvidoso" ser confirmado por eliminação.
+      </div>
+
+      <h4>2.4 — Densidade Demográfica: Fórmula e Estratégia</h4>
+
+      <div style="background:var(--preto3);border:2px solid var(--ouro);border-radius:10px;padding:16px 18px;margin:12px 0;text-align:center">
+        <div style="color:#aaa;font-size:.75em;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fórmula</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
+          <div style="background:#1e2228;border:1px solid #555;border-radius:8px;padding:10px 16px"><span style="color:var(--ouro);font-weight:700;font-size:.95em">Densidade</span></div>
+          <span style="color:var(--ouro);font-size:1.5em">=</span>
+          <div style="background:#1e2228;border:1px solid #555;border-radius:8px;padding:10px 16px"><span style="color:#ddd;font-size:.9em">População Total</span></div>
+          <span style="color:var(--ouro);font-size:1.5em">÷</span>
+          <div style="background:#1e2228;border:1px solid #555;border-radius:8px;padding:10px 16px"><span style="color:#ddd;font-size:.9em">Área (km²)</span></div>
+        </div>
+      </div>
+
+      <table class="tbl">
+        <thead><tr><th>Município</th><th>Área (km²)</th><th>População</th><th>Densidade</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-ouro">Vitória</td>
+            <td>~97 km² <em style="font-size:.78em;color:#888">(ilha)</em></td>
+            <td>~322.869</td>
+            <td style="color:var(--verde);font-weight:700">~3.300 hab/km²</td>
+            <td><span style="background:var(--verde3);border:1px solid var(--verde);color:var(--verde);padding:2px 8px;border-radius:8px;font-size:.78em;font-weight:700">MAIOR DENSIDADE</span></td>
+          </tr>
+          <tr>
+            <td class="td-ouro">Serra</td>
+            <td>~548 km²</td>
+            <td>~520.653</td>
+            <td>~950 hab/km²</td>
+            <td><span style="color:#aaa;font-size:.8em">Alta (maior pop. do ES)</span></td>
+          </tr>
+          <tr>
+            <td class="td-ouro">Cariacica</td>
+            <td>~279 km²</td>
+            <td>~380.000</td>
+            <td>~1.360 hab/km²</td>
+            <td><span style="color:#aaa;font-size:.8em">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="td-ouro">Guarapari</td>
+            <td>~590 km² <em style="font-size:.78em;color:#888">(maior área)</em></td>
+            <td>~124.656</td>
+            <td style="color:var(--vermelho);font-weight:700">~211 hab/km²</td>
+            <td><span style="background:var(--verm3);border:1px solid var(--vermelho);color:var(--verm2);padding:2px 8px;border-radius:8px;font-size:.78em;font-weight:700">MENOR DENSIDADE</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="compare-grid">
+        <div class="cmp-card verde">
+          <div class="cmp-title">✅ MAIOR Densidade → VITÓRIA</div>
+          <p>Muita gente espremida numa ilha minúscula (~97 km²). Capital insular = formigueiro humano.</p>
+        </div>
+        <div class="cmp-card verm">
+          <div class="cmp-title">❌ Cuidado com a SERRA</div>
+          <p>A Serra tem área vasta (~548 km²), mas abriga a <strong>maior população do ES</strong> (~520 mil). Densidade alta, não baixa.</p>
+        </div>
+      </div>
+
+      <div class="ouro-box">
+        <span class="bizu-tag">🎯 Bizu</span>
+        MAIOR densidade: muito povo + pouco espaço = <strong>Vitória</strong>. MENOR densidade: pouco povo + muito espaço = <strong>Guarapari</strong>. A população do ES gira em torno de <strong>4 milhões</strong> de habitantes — a banca que falar "12 milhões" está mentindo.
+      </div>
+
+      <div class="topic-footer">
+        <button class="btn-mark" id="btn-t2" onclick="markTopic(2)">✓ Marcar como concluído</button>
+        <span style="color:#666;font-size:.78em">Módulo 2 de 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════╗
+       ║  MÓDULO 3 — ECONOMIA             ║
+       ╚══════════════════════════════════╝ -->
+  <div class="topic-card" id="topic-3">
+    <div class="topic-head" onclick="toggleTopic(3)">
+      <div class="topic-head-left">
+        <div class="topic-num">3</div>
+        <div>
+          <div class="topic-title">Economia, Portos e Agronegócio Capixaba</div>
+          <div class="topic-meta">Complexo Portuário · Pauta de Exportação · Armadilhas Geoeconômicas</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="topic-check" id="chk-3">✓</div>
+        <div class="topic-arrow">▶</div>
+      </div>
+    </div>
+    <div class="topic-body">
+
+      <h4>3.1 — O Complexo Portuário do ES</h4>
+      <p>O Espírito Santo conta com um dos maiores complexos portuários da <strong>América Latina</strong>. Cada porto tem uma <em>especialidade diferente</em> — a banca cobra exatamente isso.</p>
+
+      <div class="porto-grid">
+        <div class="porto-card">
+          <div class="porto-nome">⚓ Porto de Tubarão</div>
+          <div class="porto-local">📍 Vitória — operado pela Vale</div>
+          <div class="porto-spec">Um dos maiores exportadores de <strong>minério de ferro e pelotas</strong> do planeta.</div>
+        </div>
+        <div class="porto-card">
+          <div class="porto-nome">⚓ Porto de Praia Mole</div>
+          <div class="porto-local">📍 Serra</div>
+          <div class="porto-spec">Embarque de <strong>produtos siderúrgicos (aço)</strong> e desembarque de <strong>carvão mineral</strong>.</div>
+        </div>
+        <div class="porto-card">
+          <div class="porto-nome">⚓ Porto de Ubu</div>
+          <div class="porto-local">📍 Anchieta — Samarco</div>
+          <div class="porto-spec">Focado quase exclusivamente no escoamento de <strong>pelotas de minério de ferro</strong>.</div>
+        </div>
+        <div class="porto-card">
+          <div class="porto-nome">⚓ Portocel / Barra do Riacho</div>
+          <div class="porto-local">📍 Aracruz</div>
+          <div class="porto-spec">Especializado na exportação de <strong>celulose</strong>. Porto florestal gigante.</div>
+        </div>
+        <div class="porto-card">
+          <div class="porto-nome">⚓ Porto de Vitória</div>
+          <div class="porto-local">📍 Vitória / Vila Velha</div>
+          <div class="porto-spec">Porto comercial mais tradicional. <strong>Cargas gerais, veículos e contêineres</strong>.</div>
+        </div>
+      </div>
+
+      <div class="destaque-box" style="border-color:var(--vermelho);border-left-width:5px">
+        <span class="pegadinha-tag">🚨 INTRUSO MAIS PERIGOSO</span><br>
+        <strong style="color:var(--verm2);font-size:1em">Porto de Aratu</strong> → É extremamente importante no Brasil, mas está na <strong>Bahia</strong> (Baía de Todos-os-Santos, município de Candeias). Outros intrusos: Santos (SP), Paranaguá (PR), Suape (PE).
+      </div>
+
+      <h4>3.2 — Pauta de Exportação: O Tríplice Coroado</h4>
+
+      <div class="export-grid">
+        <div class="exp-card" style="border-top:3px solid var(--ouro)">
+          <div class="exp-icon">🌿</div>
+          <div class="exp-title">CELULOSE</div>
+          <div class="exp-desc">Grande motor das exportações. Gigantes como Suzano operam em Aracruz. Porto especializado: Portocel.</div>
+        </div>
+        <div class="exp-card" style="border-top:3px solid #6f4e37">
+          <div class="exp-icon">☕</div>
+          <div class="exp-title">CAFÉ CONILON</div>
+          <div class="exp-desc">ES é o <strong>maior produtor e exportador</strong> nacional da variedade Conilon (Robusta). A alma da agricultura capixaba.</div>
+        </div>
+        <div class="exp-card" style="border-top:3px solid #888">
+          <div class="exp-icon">⛏️</div>
+          <div class="exp-title">MINÉRIO DE FERRO</div>
+          <div class="exp-desc">O ES não extrai do próprio solo — recebe de Minas Gerais por ferrovia e exporta pelo Porto de Tubarão e Ubu.</div>
+        </div>
+      </div>
+
+      <h4>O Que o ES <span style="color:var(--verm2)">NÃO</span> Exporta como Carro-Chefe</h4>
+
+      <table class="tbl">
+        <thead><tr><th>Produto</th><th>Por que NÃO é do ES?</th><th>Quem domina?</th></tr></thead>
+        <tbody>
+          <tr><td class="td-verm">Soja</td><td>Relevo acidentado impede planícies mecanizadas</td><td>Centro-Oeste (MT, GO) · Sul (PR, RS)</td></tr>
+          <tr><td class="td-verm">Algodão</td><td>Exige grandes extensões de terra plana</td><td>Mato Grosso (MT) · Oeste da Bahia (BA)</td></tr>
+          <tr><td class="td-verm">Aves (exportação)</td><td>ES produz para mercado interno, não domina o externo</td><td>Região Sul — Paraná e Santa Catarina</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ouro-box">
+        <span class="bizu-tag">🎯 Tática de Eliminação</span>
+        Questão sobre exportação capixaba? Pense no <strong>Tríplice Coroado: Celulose · Café Conilon · Minério de Ferro</strong>. Se a alternativa citar soja, algodão ou aves como carro-chefe — elimine de imediato.
+      </div>
+
+      <div class="topic-footer">
+        <button class="btn-mark" id="btn-t3" onclick="markTopic(3)">✓ Marcar como concluído</button>
+        <span style="color:#666;font-size:.78em">Módulo 3 de 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA inline após teoria -->
+  <div class="cta-inline">
+    <h4>Quer treinar todos os dias com questões focadas na IDECAN?</h4>
+    <p>Entre para a Turma Definitiva Tropa de Elite PMES e receba treinamentos diários até a prova.</p>
+    <button class="btn-cta-inline" onclick="showScreen('turma')">🔥 CONHECER A TURMA DEFINITIVA</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn-start" onclick="showScreen('questoes')">▶ IR PARA AS QUESTÕES</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TELA 3 — QUESTÕES
+════════════════════════════════════════════ -->
+<div id="screen-questoes" class="screen">
+  <div class="sec-title">🎯 Módulo de Questões</div>
+  <p class="sec-sub">7 questões · Clique em uma alternativa para responder · Gabarito aparece após a resposta</p>
+
+  <!-- QUESTÃO 1 -->
+  <div class="q-card" id="q1">
+    <div class="q-header">
+      <span class="q-num">Questão 01</span>
+      <span class="q-ano">2024</span>
+      <span class="q-banca">IDECAN · PM-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q1">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q1"></span>
+    </div>
+
+    <!-- Texto de Apoio -->
+    <div class="q-text-card" id="qtxt-1">
+      <div class="q-text-head" onclick="toggleQText(1)">
+        <span>📄 Texto de Apoio — Enciclopédia dos Municípios Brasileiros (IBGE, 1957)</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="q-text-body">
+        <p>"Em novembro de 1908, Cachoeiro de Itapemirim foi palco de acontecimento que assinala a presença, viva e palpitante, de numerosa classe operária no território capixaba. Entraram em greve os trabalhadores da construção da Estrada de Ferro Sul do Espírito Santo, por atraso do pagamento dos salários. O movimento explodiu nas cercanias da cidade e [...] conseguiu empolgar cerca de oitocentos trabalhadores, que estiveram acampados ali, durante dois ou três dias, batendo-se pacificamente pelos seus direitos [...]."</p>
+        <p>"Como era natural, a atitude dos operários preocupou o Governo Estadual que, cautelosamente, solicitou o auxílio de forças federais. De pronto, foi mandado um contingente do 20º Batalhão de Infantaria, do Rio de Janeiro, que se limitou a umas escaramuças, nas estradas, com pequenos grupos de grevistas [...]."</p>
+        <p class="fonte">Fonte: IBGE. Enciclopédia dos Municípios Brasileiros. Vol. I. Rio de Janeiro: IBGE, 1957. p. 420.</p>
+      </div>
+    </div>
+
+    <p class="q-enunciado">Considerando o acontecimento descrito no texto base, que envolveu trabalhadores em greve, assinale a afirmativa <strong>correta</strong>.</p>
+    <div class="alts" id="alts-q1">
+      <div class="alt" onclick="responder('q1','a','b')" data-letra="a"><div class="alt-letra">A</div><span>O movimento grevista em Cachoeiro de Itapemirim foi apoiado ativamente pelo governo estadual do Espírito Santo, que se opôs à intervenção das forças federais, buscando resolver os conflitos de forma negociada.</span></div>
+      <div class="alt" onclick="responder('q1','b','b')" data-letra="b"><div class="alt-letra">B</div><span>Durante a Primeira República, as intervenções das forças federais eram frequentemente solicitadas pelos governos estaduais para reprimir movimentos operários, visando manter a ordem social e econômica estabelecida.</span></div>
+      <div class="alt" onclick="responder('q1','c','b')" data-letra="c"><div class="alt-letra">C</div><span>O episódio em Cachoeiro de Itapemirim demonstra a eficácia das políticas trabalhistas implementadas pelo governo federal na época, que rapidamente resolveram a situação dos grevistas garantindo suas reivindicações.</span></div>
+      <div class="alt" onclick="responder('q1','d','b')" data-letra="d"><div class="alt-letra">D</div><span>A greve de 1908 foi marcada por confrontos violentos que resultaram em numerosas baixas entre os grevistas, levando a uma repressão severa que desmantelou completamente o movimento operário na região por seis décadas.</span></div>
+      <div class="alt" onclick="responder('q1','e','b')" data-letra="e"><div class="alt-letra">E</div><span>A greve dos trabalhadores na Estrada de Ferro Sul do Espírito Santo reflete uma ruptura significativa na estrutura social capixaba, levando à reorganização sindical e ao fortalecimento dos movimentos operários no estado.</span></div>
+    </div>
+    <div class="fb-box" id="fb-q1">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA B</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Primeira República · Questão social como caso de polícia · Repressão a movimentos operários</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">Em 1908, não existia Ministério do Trabalho nem negociação trabalhista. Qualquer greve era tratada como ameaça à ordem pública. O padrão era: governadores acionavam o Exército para reprimir e garantir os interesses econômicos das elites (no caso, a continuidade da construção da ferrovia, vital para escoar o café).</div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>B — CORRETA:</strong> O episódio ilustra exatamente o padrão da época: governo estadual solicita forças federais para reprimir greve e manter a ordem econômica.</div>
+          <div class="fb-alt-row err"><strong>A — INCORRETA:</strong> Crime de inversão. O texto diz que o governo <em>solicitou</em> auxílio federal — não se opôs a ele.</div>
+          <div class="fb-alt-row err"><strong>C — INCORRETA:</strong> Em 1908 não existiam "políticas trabalhistas eficazes". O Ministério do Trabalho só foi criado em 1930.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Exagero. O texto fala em grevistas "batendo-se pacificamente" e tropa se limitando a "umas escaramuças".</div>
+          <div class="fb-alt-row err"><strong>E — INCORRETA:</strong> Extrapolação histórica. A estrutura oligárquica capixaba continuou firme por décadas após a greve.</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🎯 Bizu</div><div class="fb-text">Lema de prova: <strong>"A questão social era tratada como caso de polícia."</strong> Qualquer alternativa que fale em negociação pacífica ou política trabalhista na Primeira República é erro.</div></div>
+      <div class="fb-row"><div class="fb-label">🚨 Pegadinha</div><div class="fb-text">A banca apresentou 5 alternativas elaboradas para confundir. A alternativa A usa o texto de apoio de forma invertida — é a armadilha mais perigosa desta questão.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 2 -->
+  <div class="q-card" id="q2">
+    <div class="q-header">
+      <span class="q-num">Questão 02</span>
+      <span class="q-ano">2016</span>
+      <span class="q-banca">IDECAN · Pref. Apiacá-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q2">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q2"></span>
+    </div>
+    <p class="q-enunciado">"O clima do estado do Espírito Santo é __________________, com temperaturas médias anuais de ______ e volume de precipitação superior a ________ mm por ano, especialmente concentrado no(a) ___________." Assinale a alternativa que completa <strong>correta e sequencialmente</strong> a afirmativa anterior.</p>
+    <div class="alts" id="alts-q2">
+      <div class="alt" onclick="responder('q2','a','a')" data-letra="a"><div class="alt-letra">A</div><span>Tropical úmido / 23°C / 1.400 / verão</span></div>
+      <div class="alt" onclick="responder('q2','b','a')" data-letra="b"><div class="alt-letra">B</div><span>Equatorial úmido / 30°C / 2.000 / verão</span></div>
+      <div class="alt" onclick="responder('q2','c','a')" data-letra="c"><div class="alt-letra">C</div><span>Tropical semi-árido / 28°C / 1.000 / primavera</span></div>
+      <div class="alt" onclick="responder('q2','d','a')" data-letra="d"><div class="alt-letra">D</div><span>Subtropical semi-úmido / 20°C / 1.000 / outono</span></div>
+    </div>
+    <div class="fb-box" id="fb-q2">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA A</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Clima do ES · Tropical Úmido · Região Sudeste</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">Use o Mapa Mental: Norte = Equatorial · Nordeste sertão = Semiárido · Sul = Subtropical. O ES é Sudeste → <strong>Tropical Úmido</strong>. Temperatura média de 23°C (influência do oceano). Chuvas superiores a 1.400 mm concentradas no <strong>verão</strong>.</div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>A — CORRETA:</strong> Tropical úmido · 23°C · 1.400 mm · verão. Perfeito.</div>
+          <div class="fb-alt-row err"><strong>B — INCORRETA:</strong> Equatorial úmido é da Amazônia (Região Norte). O ES está muito distante do Equador.</div>
+          <div class="fb-alt-row err"><strong>C — INCORRETA:</strong> Tropical semiárido é do sertão nordestino. Chuvas na primavera quebram a regra do Sudeste.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Subtropical ocorre predominantemente da metade de São Paulo para baixo (Região Sul).</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🎯 Bizu</div><div class="fb-text">Questão derrota em 10 segundos com o Mapa Mental. O sinal definitivo do ES: chuvas no <strong>verão</strong>.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 3 -->
+  <div class="q-card" id="q3">
+    <div class="q-header">
+      <span class="q-num">Questão 03</span>
+      <span class="q-ano">2016</span>
+      <span class="q-banca">IDECAN · Pref. Apiacá-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q3">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q3"></span>
+    </div>
+    <p class="q-enunciado">O estado do Espírito Santo, localizado na Região Sudeste do Brasil, se enquadra entre os maiores exportadores do país e, para isso, conta com um dos maiores complexos portuários da América Latina. Fazem parte do complexo portuário do Espírito Santo, <strong>EXCETO</strong>:</p>
+    <div class="alts" id="alts-q3">
+      <div class="alt" onclick="responder('q3','a','b')" data-letra="a"><div class="alt-letra">A</div><span>O Porto de Ubu.</span></div>
+      <div class="alt" onclick="responder('q3','b','b')" data-letra="b"><div class="alt-letra">B</div><span>O Porto de Aratu.</span></div>
+      <div class="alt" onclick="responder('q3','c','b')" data-letra="c"><div class="alt-letra">C</div><span>O Porto de Tubarão.</span></div>
+      <div class="alt" onclick="responder('q3','d','b')" data-letra="d"><div class="alt-letra">D</div><span>O Porto de Praia Mole.</span></div>
+    </div>
+    <div class="fb-box" id="fb-q3">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA B</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Complexo Portuário do ES · Porto intruso</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">A questão pede a exceção — o porto que <em>não</em> pertence ao ES. O <strong>Porto de Aratu</strong> é real e importante, mas fica na <strong>Bahia</strong> (Baía de Todos-os-Santos, município de Candeias), não no Espírito Santo.</div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>B — CORRETA (EXCETO):</strong> Porto de Aratu = Bahia. É o intruso.</div>
+          <div class="fb-alt-row err"><strong>A — INCORRETA:</strong> Porto de Ubu fica em Anchieta (ES). Exporta pelotas de minério — Samarco.</div>
+          <div class="fb-alt-row err"><strong>C — INCORRETA:</strong> Porto de Tubarão fica em Vitória (ES). É o maior exportador de minério de ferro do estado.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Porto de Praia Mole fica na Serra (ES). Embarque de produtos siderúrgicos e carvão.</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🚨 Pegadinha</div><div class="fb-text">Porto de Aratu = o intruso favorito da IDECAN. Anote no caderno de campo.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 4 -->
+  <div class="q-card" id="q4">
+    <div class="q-header">
+      <span class="q-num">Questão 04</span>
+      <span class="q-ano">2021</span>
+      <span class="q-banca">GUALIMP · Pref. Guarapari-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q4">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q4"></span>
+    </div>
+    <p class="q-enunciado">Acerca dos aspectos geográficos do Estado do Espírito Santo, analise os itens:<br><br>
+    <strong>Item I</strong> — O Pico da Bandeira é o ponto mais alto do Estado do Espírito Santo, localizado na Serra do Caparaó, na divisa com Minas Gerais.<br>
+    <strong>Item II</strong> — Na história capixaba, portugueses, holandeses, alemães e italianos foram os principais grupos étnicos colonizadores do Estado do Espírito Santo.<br>
+    <strong>Item III</strong> — Atualmente, o Estado do Espírito Santo possui mais de doze milhões de habitantes. A maior parte da população se concentra na região sul do Estado.<br><br>
+    Pode-se CORRETAMENTE julgar que:</p>
+    <div class="alts" id="alts-q4">
+      <div class="alt" onclick="responder('q4','a','c')" data-letra="a"><div class="alt-letra">A</div><span>Os itens I e III são falsos.</span></div>
+      <div class="alt" onclick="responder('q4','b','c')" data-letra="b"><div class="alt-letra">B</div><span>Apenas o item I é falso.</span></div>
+      <div class="alt" onclick="responder('q4','c','c')" data-letra="c"><div class="alt-letra">C</div><span>Os itens I e II são verdadeiros.</span></div>
+      <div class="alt" onclick="responder('q4','d','c')" data-letra="d"><div class="alt-letra">D</div><span>Somente o item III é verdadeiro.</span></div>
+    </div>
+    <div class="fb-box" id="fb-q4">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA C</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Relevo (Pico da Bandeira) · Matrizes étnicas · Dados populacionais</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">
+        <strong>Item I — VERDADEIRO:</strong> Pico da Bandeira (~2.892m) é o ponto mais alto do ES, na Serra do Caparaó, divisa ES/MG. ✓<br><br>
+        <strong>Item II — VERDADEIRO:</strong> Portugueses, italianos, alemães/pomeranos e holandeses (séculos XIX, em Santa Leopoldina e Rio Novo do Sul). ✓<br><br>
+        <strong>Item III — FALSO (dois crimes):</strong> 1) ES tem ~4 milhões de habitantes, não 12 milhões. 2) A população se concentra na Região Metropolitana de Vitória (litoral/centro), não no sul.
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🎯 Bizu</div><div class="fb-text">Tática da eliminação: certeza que I é verdadeiro e III é falso → elimine A (diz I falso), B (diz I falso) e D (diz III verdadeiro). Sobra apenas C.</div></div>
+      <div class="fb-row"><div class="fb-label">🚨 Pegadinha</div><div class="fb-text">Os "holandeses" no Item II assustam, mas existiram de verdade. Quem usa a eliminação não precisa nem saber isso — a matemática resolve.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 5 -->
+  <div class="q-card" id="q5">
+    <div class="q-header">
+      <span class="q-num">Questão 05</span>
+      <span class="q-ano">2025</span>
+      <span class="q-banca">SECPLAN · Pref. Presidente Kennedy-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q5">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q5"></span>
+    </div>
+
+    <div class="q-text-card" id="qtxt-5">
+      <div class="q-text-head" onclick="toggleQText(5)">
+        <span>📄 Texto de Apoio — Exportações do Agro Capixaba (2024)</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="q-text-body">
+        <p>"De janeiro a novembro de 2024, as divisas geradas com as exportações do agronegócio no Espírito Santo somaram quase US$ 3,3 bilhões — ou R$ 20,7 bilhões. Esse valor obtido em 11 meses superou todo o valor gerado com o comércio exterior do agro capixaba desde o início da série histórica para os anos completos. O resultado representa um crescimento de 71,1% em relação ao mesmo período de 2023 (US$ 1,9 bilhão)."</p>
+        <p class="fonte">Fonte: es.gov.br/Noticia/exportacoes-do-agro-capixaba-batem-novo-recorde-historico-em-novembro-de-2024. Acesso em 02 fev. 2025.</p>
+      </div>
+    </div>
+
+    <p class="q-enunciado">Sabe-se que o estado do Espírito Santo é um grande produtor e agroexportador. Uma de suas principais matérias-primas exportada é:</p>
+    <div class="alts" id="alts-q5">
+      <div class="alt" onclick="responder('q5','a','c')" data-letra="a"><div class="alt-letra">A</div><span>Algodão</span></div>
+      <div class="alt" onclick="responder('q5','b','c')" data-letra="b"><div class="alt-letra">B</div><span>Soja</span></div>
+      <div class="alt" onclick="responder('q5','c','c')" data-letra="c"><div class="alt-letra">C</div><span>Celulose</span></div>
+      <div class="alt" onclick="responder('q5','d','c')" data-letra="d"><div class="alt-letra">D</div><span>Aves</span></div>
+    </div>
+    <div class="fb-box" id="fb-q5">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA C</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Agronegócio capixaba · Exportações · Celulose · Tríplice Coroado</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">A <strong>Celulose</strong> é a grande estrela das exportações capixabas. O ES abriga gigantes globais (Suzano em Aracruz) e tem um porto dedicado (Portocel). O Tríplice Coroado: Celulose · Café Conilon · Minério de Ferro.</div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>C — CORRETA:</strong> Celulose = maior estrela agroexportadora do ES.</div>
+          <div class="fb-alt-row err"><strong>A — INCORRETA:</strong> Algodão = Mato Grosso e oeste da Bahia. O relevo capixaba não comporta a cultura.</div>
+          <div class="fb-alt-row err"><strong>B — INCORRETA:</strong> Soja = Centro-Oeste e Sul. O relevo acidentado do ES impede planícies mecanizadas.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Aves (exportação) = Região Sul, especialmente Paraná e Santa Catarina.</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🚨 Pegadinha</div><div class="fb-text">Banca tenta confundir com produtos famosos do agro brasileiro. A identidade econômica do ES é própria: <strong>Celulose, Café Conilon e Minério</strong>.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 6 -->
+  <div class="q-card" id="q6">
+    <div class="q-header">
+      <span class="q-num">Questão 06</span>
+      <span class="q-ano">2025</span>
+      <span class="q-banca">IDESG · Pref. Cariacica-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q6">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q6"></span>
+    </div>
+    <p class="q-enunciado">Baseado no último Censo demográfico do IBGE, qual município da Grande Vitória/ES possui a <strong>maior e a menor densidade demográfica</strong>, respectivamente:</p>
+    <div class="alts" id="alts-q6">
+      <div class="alt" onclick="responder('q6','a','c')" data-letra="a"><div class="alt-letra">A</div><span>Cariacica — Guarapari</span></div>
+      <div class="alt" onclick="responder('q6','b','c')" data-letra="b"><div class="alt-letra">B</div><span>Guarapari — Vitória</span></div>
+      <div class="alt" onclick="responder('q6','c','c')" data-letra="c"><div class="alt-letra">C</div><span>Vitória — Guarapari</span></div>
+      <div class="alt" onclick="responder('q6','d','c')" data-letra="d"><div class="alt-letra">D</div><span>Vitória — Serra</span></div>
+    </div>
+    <div class="fb-box" id="fb-q6">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA C</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">Densidade demográfica · Grande Vitória · Municípios capixabas</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text">
+        <strong>MAIOR densidade → Vitória:</strong> Capital insular (~97 km²) com ~322 mil habitantes = ~3.300 hab/km². Muita gente espremida numa ilha.<br><br>
+        <strong>MENOR densidade → Guarapari:</strong> Maior área (~590 km²) com ~124 mil habitantes = ~211 hab/km². Muito espaço, poucas pessoas.
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>C — CORRETA:</strong> Vitória (maior) → Guarapari (menor). Cravado.</div>
+          <div class="fb-alt-row err"><strong>A — INCORRETA:</strong> Cariacica não tem a maior densidade (não é ilha).</div>
+          <div class="fb-alt-row err"><strong>B — INCORRETA:</strong> Inverteu a ordem.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Serra tem população gigante (~520 mil) em área grande → densidade alta, não baixa.</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🎯 Bizu</div><div class="fb-text">Vitória = ilha minúscula · Serra = muita gente (maior pop. do ES). Nunca confunda os dois na hora da menor densidade.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTÃO 7 -->
+  <div class="q-card" id="q7">
+    <div class="q-header">
+      <span class="q-num">Questão 07</span>
+      <span class="q-ano">2024</span>
+      <span class="q-banca">Instituto Access · SAAE Itaguaçu-ES</span>
+    </div>
+    <div class="q-status">
+      <span class="qi-indicator" id="qi-q7">⏳ Não respondida</span>
+      <span class="qp-indicator" id="qp-q7"></span>
+    </div>
+    <p class="q-enunciado">De acordo com os conhecimentos sobre o estado do Espírito Santo. Qual foi a <strong>primeira capital</strong> do estado?</p>
+    <div class="alts" id="alts-q7">
+      <div class="alt" onclick="responder('q7','a','b')" data-letra="a"><div class="alt-letra">A</div><span>Vitória</span></div>
+      <div class="alt" onclick="responder('q7','b','b')" data-letra="b"><div class="alt-letra">B</div><span>Vila Velha</span></div>
+      <div class="alt" onclick="responder('q7','c','b')" data-letra="c"><div class="alt-letra">C</div><span>Cariacica</span></div>
+      <div class="alt" onclick="responder('q7','d','b')" data-letra="d"><div class="alt-letra">D</div><span>Serra</span></div>
+    </div>
+    <div class="fb-box" id="fb-q7">
+      <div class="fb-row"><div class="fb-label">✅ GABARITO</div><div class="fb-text"><strong>LETRA B</strong></div></div>
+      <div class="fb-row"><div class="fb-label">📌 Tema</div><div class="fb-text">História e Formação Territorial · Primeira capital do ES</div></div>
+      <div class="fb-row"><div class="fb-label">🧠 Explicação</div><div class="fb-text"><strong>Vila Velha</strong> foi a primeira capital. Vasco Fernandes Coutinho desembarcou em 23/05/1535 no continente e fundou a <em>Vila do Espírito Santo</em> (atual Vila Velha). Por causa dos ataques indígenas e de piratas, os colonizadores migraram para uma ilha e fundaram a <em>Vila Nova do Espírito Santo</em> (atual <strong>Vitória</strong>) em 1551, que se tornou a nova capital.</div></div>
+      <div class="fb-row"><div class="fb-label">🔎 Alternativas</div><div class="fb-text">
+        <div class="fb-alts-wrap">
+          <div class="fb-alt-row ok"><strong>B — CORRETA:</strong> Vila Velha = desembarque de 1535 = primeira capital.</div>
+          <div class="fb-alt-row err"><strong>A — INCORRETA:</strong> Vitória é a capital atual, mas assumiu o posto apenas em 1551 por razões de segurança.</div>
+          <div class="fb-alt-row err"><strong>C — INCORRETA:</strong> Cariacica tem origem em fazendas e missões jesuíticas, jamais foi capital.</div>
+          <div class="fb-alt-row err"><strong>D — INCORRETA:</strong> Serra é conhecida pela Insurreição do Queimado e forte imigração, mas nunca foi capital.</div>
+        </div>
+      </div></div>
+      <div class="fb-row"><div class="fb-label">🎯 Bizu</div><div class="fb-text">Macete: <strong>V.V. = Vila Velha = Vasco Fernandes = 1ª Vez (1535)</strong>. Vitória só virou capital depois, em 1551.</div></div>
+    </div>
+  </div>
+
+  <!-- CTA inline -->
+  <div class="cta-inline">
+    <h4>Quer receber questões assim todos os dias até a prova?</h4>
+    <p>Treinamento intensivo diário focado 100% na banca IDECAN — todas as matérias da PMES Soldado 2026.</p>
+    <button class="btn-cta-inline" onclick="showScreen('turma')">🔥 ENTRAR NA TURMA DEFINITIVA</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn-start" onclick="showScreen('revisao')">▶ IR PARA A REVISÃO FINAL</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TELA 4 — REVISÃO FINAL
+════════════════════════════════════════════ -->
+<div id="screen-revisao" class="screen">
+  <div class="sec-title">📋 Revisão Final — T07</div>
+  <p class="sec-sub">Resumo estratégico · Frases de memorização · Checklist de domínio</p>
+
+  <!-- Resumo por módulo -->
+  <h4>Resumo dos 3 Módulos</h4>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <h4>M1 · História e Formação</h4>
+      <ul>
+        <li><strong>1535:</strong> Vasco Fernandes Coutinho · Vila Velha (1ª capital)</li>
+        <li><strong>1551:</strong> Fundação de Vitória (ilha) por segurança</li>
+        <li><strong>1908:</strong> Greve em Cachoeiro de Itapemirim</li>
+        <li>Questão social = caso de polícia (1ª República)</li>
+        <li>Ministério do Trabalho só em 1930 (Era Vargas)</li>
+      </ul>
+    </div>
+    <div class="rev-card">
+      <h4>M2 · Geografia e Demo</h4>
+      <ul>
+        <li>Clima: Tropical Úmido · 23°C · &gt;1.400 mm/ano</li>
+        <li>Chuvas concentradas no <strong>verão</strong></li>
+        <li>Pico da Bandeira: ~2.892 m · Serra do Caparaó · divisa ES/MG</li>
+        <li>Pop. ES: ~4 milhões (não 12 mi!)</li>
+        <li>Maior densidade: <strong>Vitória</strong> (~3.300 hab/km²)</li>
+        <li>Menor densidade: <strong>Guarapari</strong> (~211 hab/km²)</li>
+      </ul>
+    </div>
+    <div class="rev-card">
+      <h4>M3 · Economia e Portos</h4>
+      <ul>
+        <li>Tríplice: <strong>Celulose · Café Conilon · Minério de Ferro</strong></li>
+        <li>Porto de Tubarão: minério (Vale) · Vitória</li>
+        <li>Porto de Ubu: pelotas · Anchieta (Samarco)</li>
+        <li>Portocel: celulose · Aracruz</li>
+        <li>Porto de Aratu = <strong>BAHIA</strong> (intruso!)</li>
+        <li>Soja/Algodão/Aves NÃO são carro-chefe do ES</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tabela de Datas -->
+  <h4>Linha do Tempo Estratégica</h4>
+  <table class="tbl">
+    <thead><tr><th>Data</th><th>Evento</th><th>O que a banca testa</th></tr></thead>
+    <tbody>
+      <tr><td class="td-ouro">23/05/1535</td><td>Vasco Fernandes Coutinho desembarca · funda Vila do Espírito Santo (Vila Velha)</td><td>Primeira capital do ES</td></tr>
+      <tr><td class="td-ouro">1551</td><td>Fundação de Vitória na ilha · nova capital por segurança</td><td>Por que a capital mudou?</td></tr>
+      <tr><td class="td-ouro">Nov. 1908</td><td>Greve em Cachoeiro de Itapemirim · ~800 trabalhadores · Estrada de Ferro Sul ES</td><td>Causa / resposta do governo / lema da época</td></tr>
+      <tr><td class="td-ouro">1930</td><td>Criação do Ministério do Trabalho (Era Vargas)</td><td>Prova que não existia em 1908</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Tabela de Portos -->
+  <h4>Mapa dos Portos Capixabas</h4>
+  <table class="tbl">
+    <thead><tr><th>Porto</th><th>Município</th><th>Especialidade</th></tr></thead>
+    <tbody>
+      <tr><td class="td-ouro">Tubarão</td><td>Vitória</td><td>Minério de ferro e pelotas (Vale) · um dos maiores do planeta</td></tr>
+      <tr><td class="td-ouro">Praia Mole</td><td>Serra</td><td>Produtos siderúrgicos (aço) · desembarque de carvão mineral</td></tr>
+      <tr><td class="td-ouro">Ubu</td><td>Anchieta</td><td>Pelotas de minério de ferro (Samarco)</td></tr>
+      <tr><td class="td-ouro">Portocel / Barra do Riacho</td><td>Aracruz</td><td>Exportação de celulose</td></tr>
+      <tr><td class="td-ouro">Porto de Vitória</td><td>Vitória / Vila Velha</td><td>Cargas gerais, veículos e contêineres</td></tr>
+      <tr><td class="td-verm">Porto de Aratu</td><td>🚨 BAHIA (Candeias)</td><td>INTRUSO — não pertence ao ES</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Frases de Memorização -->
+  <h4>🧠 25 Frases de Memorização</h4>
+  <div class="mem-list">
+    <div class="mem-item"><strong>01</strong> — Vila Velha = 1ª capital · Vitória = ilha · 1551 = segurança.</div>
+    <div class="mem-item"><strong>02</strong> — Macete: V.V. = Vila Velha = Vasco = 1ª Vez (1535).</div>
+    <div class="mem-item"><strong>03</strong> — Questão social na 1ª República = caso de polícia. Sem negociação.</div>
+    <div class="mem-item"><strong>04</strong> — 1908 = greve em Cachoeiro de Itapemirim · pacífica · ~800 grevistas.</div>
+    <div class="mem-item"><strong>05</strong> — Governo pediu Exército (20º Batalhão) · não negociou.</div>
+    <div class="mem-item"><strong>06</strong> — Ministério do Trabalho só em 1930 (Getúlio Vargas). Antes disso = nada.</div>
+    <div class="mem-item"><strong>07</strong> — Clima ES: Tropical Úmido · 23°C · &gt;1.400 mm · VERÃO.</div>
+    <div class="mem-item"><strong>08</strong> — Norte = Equatorial. Nordeste = Semiárido. Sul = Subtropical. ES = Tropical.</div>
+    <div class="mem-item"><strong>09</strong> — Chuvas no ES não são na primavera, outono ou inverno. Sempre VERÃO.</div>
+    <div class="mem-item"><strong>10</strong> — Pico da Bandeira = ~2.892m · Serra do Caparaó · divisa ES + MG.</div>
+    <div class="mem-item"><strong>11</strong> — ES tem ~4 milhões de habitantes. 12 milhões = ERRADO na prova.</div>
+    <div class="mem-item"><strong>12</strong> — Pop. concentra na Região Metropolitana de Vitória. NÃO no sul.</div>
+    <div class="mem-item"><strong>13</strong> — Maior densidade: Vitória (ilha minúscula = ~97 km² + muita gente).</div>
+    <div class="mem-item"><strong>14</strong> — Menor densidade: Guarapari (maior área ~590 km² + pouca gente).</div>
+    <div class="mem-item"><strong>15</strong> — Serra = maior pop. do ES (~520 mil) · densidade ALTA, não baixa.</div>
+    <div class="mem-item"><strong>16</strong> — Tríplice Coroado: CELULOSE · CAFÉ CONILON · MINÉRIO DE FERRO.</div>
+    <div class="mem-item"><strong>17</strong> — Porto de Aratu = BAHIA · intruso favorito da IDECAN. Anote!</div>
+    <div class="mem-item"><strong>18</strong> — Tubarão = minério (Vale) · Ubu = pelotas (Samarco) · Portocel = celulose.</div>
+    <div class="mem-item"><strong>19</strong> — Soja = Centro-Oeste. Algodão = MT e BA. Aves = Sul. ES ≠ nenhum deles.</div>
+    <div class="mem-item"><strong>20</strong> — ES não extrai minério do próprio solo. Vem de MG por ferrovia e é exportado.</div>
+    <div class="mem-item"><strong>21</strong> — Café Conilon: ES é o maior produtor e exportador nacional da variedade Robusta.</div>
+    <div class="mem-item"><strong>22</strong> — Imigrantes: portugueses · italianos · alemães/pomeranos · holandeses (séc. XIX).</div>
+    <div class="mem-item"><strong>23</strong> — Goitacazes = indígenas que resistiram à colonização e forçaram a mudança para Vitória.</div>
+    <div class="mem-item"><strong>24</strong> — Pergunta sobre exportação capixaba: elimine soja, algodão e aves de imediato.</div>
+    <div class="mem-item"><strong>25</strong> — Densidade = Pop. ÷ Área. Ilha pequena com muita gente = maior. Cidade enorme com pouco povo = menor.</div>
+  </div>
+
+  <!-- Checklist -->
+  <h4>✅ Checklist de Domínio</h4>
+  <div class="check-list">
+    <div class="check-item"><span>☐</span>Sei quem foi Vasco Fernandes Coutinho e o que ele fundou em 1535.</div>
+    <div class="check-item"><span>☐</span>Sei por que a capital mudou de Vila Velha para Vitória.</div>
+    <div class="check-item"><span>☐</span>Sei o que foi a greve de 1908 em Cachoeiro de Itapemirim.</div>
+    <div class="check-item"><span>☐</span>Entendo o lema "questão social como caso de polícia" na 1ª República.</div>
+    <div class="check-item"><span>☐</span>Sei que o Ministério do Trabalho só existiu a partir de 1930.</div>
+    <div class="check-item"><span>☐</span>Domino o clima do ES: Tropical Úmido · 23°C · chuvas no verão.</div>
+    <div class="check-item"><span>☐</span>Sei identificar e eliminar climas errados (equatorial, semiárido, subtropical).</div>
+    <div class="check-item"><span>☐</span>Sei onde fica o Pico da Bandeira e sua altitude (~2.892m).</div>
+    <div class="check-item"><span>☐</span>Sei que a pop. do ES é ~4 mi e se concentra na Região Metropolitana de Vitória.</div>
+    <div class="check-item"><span>☐</span>Domino o raciocínio de densidade demográfica (Vitória x Guarapari x Serra).</div>
+    <div class="check-item"><span>☐</span>Sei o Tríplice Coroado: Celulose · Café Conilon · Minério de Ferro.</div>
+    <div class="check-item"><span>☐</span>Sei que o Porto de Aratu fica na BAHIA (intruso).</div>
+    <div class="check-item"><span>☐</span>Sei a especialidade dos 5 portos capixabas principais.</div>
+    <div class="check-item"><span>☐</span>Sei eliminar soja, algodão e aves como carro-chefe das exportações do ES.</div>
+  </div>
+
+  <div class="cta-inline">
+    <h4>Quer evoluir todos os dias com treinamento intensivo de questões?</h4>
+    <p>Entre para a Turma Definitiva e estude com foco, direção e estratégia até a prova da PMES.</p>
+    <button class="btn-cta-inline" onclick="showScreen('turma')">🔥 CONHECER A TURMA DEFINITIVA</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn-start" onclick="showScreen('desempenho')">▶ VER MEU DESEMPENHO</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TELA 5 — DESEMPENHO
+════════════════════════════════════════════ -->
+<div id="screen-desempenho" class="screen">
+  <div class="sec-title">📊 Painel de Desempenho</div>
+  <p class="sec-sub">Resultado acumulado do Treinamento 07</p>
+
+  <div class="desemp-card">
+    <div style="color:#aaa;font-size:.78em;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Aproveitamento Geral</div>
+    <div class="desemp-pct" id="d-pct">0%</div>
+    <div class="desemp-class" id="d-class">Responda as questões para ver seu resultado</div>
+    <div class="desemp-bar"><div class="desemp-fill" id="d-fill" style="width:0%"></div></div>
+    <div class="desemp-stats">
+      <div class="desemp-stat"><div class="ds-num" id="d-ok">0</div><div class="ds-label">Acertos</div></div>
+      <div class="desemp-stat"><div class="ds-num" id="d-err">0</div><div class="ds-label">Erros</div></div>
+      <div class="desemp-stat"><div class="ds-num" id="d-top">0/3</div><div class="ds-label">Módulos</div></div>
+      <div class="desemp-stat"><div class="ds-num" id="d-qr">0/7</div><div class="ds-label">Questões</div></div>
+    </div>
+  </div>
+
+  <h4>Classificação Tropa de Elite</h4>
+  <div class="rank-grid">
+    <div class="rank-row" id="rank-1"><div class="rk-pct">90–100%</div><div class="rk-name">🏆 TROPA DE ELITE</div></div>
+    <div class="rank-row" id="rank-2"><div class="rk-pct">80–89%</div><div class="rk-name">💀 CAVEIRA</div></div>
+    <div class="rank-row" id="rank-3"><div class="rk-pct">60–79%</div><div class="rk-name">⚔️ GUERREIRO</div></div>
+    <div class="rank-row" id="rank-4"><div class="rk-pct">40–59%</div><div class="rk-name">🎖️ OPERACIONAL</div></div>
+    <div class="rank-row" id="rank-5"><div class="rk-pct">0–39%</div><div class="rk-name">🔰 RECRUTA</div></div>
+  </div>
+
+  <div class="cta-inline" style="margin-top:20px">
+    <h4>Quer evoluir todos os dias com treinamento intensivo?</h4>
+    <p>Se você quer desenvolver um estudo constante com questões focadas na IDECAN, entre para a Turma Definitiva.</p>
+    <button class="btn-cta-inline" onclick="showScreen('turma')">🔥 ENTRAR NA TURMA DEFINITIVA</button>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn-reset" onclick="resetar()">🔄 Resetar respostas</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TELA 6 — TURMA DEFINITIVA (VENDAS)
+════════════════════════════════════════════ -->
+<div id="screen-turma" class="screen">
+  <div class="turma-hero">
+    <div class="turma-badge">🔥 ÚLTIMA CHAMADA</div>
+    <h1 class="turma-title">TURMA DEFINITIVA<br><span>TROPA DE ELITE PMES</span></h1>
+    <p class="turma-sub">Treinamento diário de questões para quem quer estudar com foco, estratégia e direção até a prova da PMES Soldado 2026.</p>
+  </div>
+
+  <!-- Copy principal -->
+  <div class="dor-box">
+    <p>Você não precisa estudar no escuro.</p>
+    <p>A banca IDECAN tem padrão, tem estilo e tem forma de cobrar. Quem treina todos os dias com questões direcionadas chega na prova mais preparado, mais seguro e com muito mais clareza do que precisa estudar.</p>
+    <p>Na Turma Definitiva Tropa de Elite PMES, o aluno recebe todos os dias um treinamento de resolução intensiva de questões, focado 100% na banca IDECAN e em todas as matérias do concurso PMES Soldado 2026.</p>
+    <p><strong>Menos tempo perdido assistindo videoaula sem saber o que priorizar.</strong></p>
+    <p>✅ Mais questões. ✅ Mais estratégia. ✅ Mais treino. ✅ Mais direcionamento.</p>
+  </div>
+
+  <!-- Benefícios -->
+  <h4 style="color:var(--ouro);font-size:1.05em;margin:24px 0 12px">O Que Você Recebe na Turma Definitiva</h4>
+  <div class="ben-grid">
+    <div class="ben-card"><div class="ben-icon">📋</div><div class="ben-text"><strong>Treinamento Diário</strong>Resolução intensiva de questões todos os dias.</div></div>
+    <div class="ben-card"><div class="ben-icon">🎯</div><div class="ben-text"><strong>Foco na IDECAN</strong>Questões selecionadas e alinhadas ao padrão da banca.</div></div>
+    <div class="ben-card"><div class="ben-icon">📚</div><div class="ben-text"><strong>Todas as Matérias</strong>Cobertura completa do edital PMES Soldado 2026.</div></div>
+    <div class="ben-card"><div class="ben-icon">💡</div><div class="ben-text"><strong>Explicações Objetivas</strong>Gabarito comentado direto ao ponto, sem enrolação.</div></div>
+    <div class="ben-card"><div class="ben-icon">⚡</div><div class="ben-text"><strong>Estudo Rápido</strong>Materiais organizados para estudo focado e eficiente.</div></div>
+    <div class="ben-card"><div class="ben-icon">🏁</div><div class="ben-text"><strong>Até a Prova</strong>Treino constante e progressivo até o dia do concurso.</div></div>
+    <div class="ben-card"><div class="ben-icon">📱</div><div class="ben-text"><strong>Google Sala de Aula</strong>Acesso fácil pelo app · Funciona no celular.</div></div>
+    <div class="ben-card"><div class="ben-icon">🚀</div><div class="ben-text"><strong>Entrada Imediata</strong>Acesso liberado logo após a confirmação do pagamento.</div></div>
+  </div>
+
+  <!-- Para quem é -->
+  <h4 style="color:var(--ouro);font-size:1.05em;margin:24px 0 12px">Essa Turma É Para Você Que...</h4>
+  <div class="para-quem">
+    <ul>
+      <li>Quer estudar com foco e sem perder tempo com o que não cai.</li>
+      <li>Se sente perdido com tanta videoaula e não sabe o que priorizar.</li>
+      <li>Precisa treinar questões todos os dias para evoluir de verdade.</li>
+      <li>Quer entender o padrão da IDECAN e não ser surpreendido na prova.</li>
+      <li>Quer estudar todas as matérias do edital com direção clara.</li>
+      <li>Quer chegar mais preparado, mais seguro e mais confiante na prova.</li>
+    </ul>
+  </div>
+
+  <!-- Preço -->
+  <div class="preco-box">
+    <div style="color:var(--ouro);font-weight:700;font-size:1em;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">🔥 Oferta Especial</div>
+    <div class="preco-de">De R$ 400,00</div>
+    <div class="preco-por-label">Por apenas</div>
+    <div class="preco-valor">R$ 200</div>
+    <div class="preco-forma">💳 Cartão em até 12x &nbsp;|&nbsp; 📲 PIX à vista</div>
+    <a href="https://pag.ae/81RpCTE65" target="_blank" class="btn-pagar">🚀 QUERO ENTRAR NA TURMA DEFINITIVA AGORA</a>
+    <a href="https://wa.me/5585998594643?text=Ol%C3%A1%2C%20Professor%21%20Quero%20entrar%20na%20Turma%20Definitiva%20Tropa%20de%20Elite%20PMES.%20Pode%20me%20enviar%20as%20orienta%C3%A7%C3%B5es%3F" target="_blank" class="btn-wpp">💬 CHAMAR O PROFESSOR NO WHATSAPP</a>
+  </div>
+
+  <!-- Passo a passo -->
+  <h4 style="color:var(--ouro);font-size:1.05em;margin:24px 0 12px">Como Entrar na Turma</h4>
+  <div class="passo-list">
+    <div class="passo"><div class="passo-n">1</div><p>Clique no link de pagamento acima.</p></div>
+    <div class="passo"><div class="passo-n">2</div><p>Efetue o pagamento por <strong>PIX</strong> ou <strong>cartão</strong> (até 12x).</p></div>
+    <div class="passo"><div class="passo-n">3</div><p>Envie o comprovante no <strong>WhatsApp do professor</strong>: (85) 99859-4643.</p></div>
+    <div class="passo"><div class="passo-n">4</div><p>Baixe o aplicativo <strong>Google Sala de Aula</strong> no seu celular.</p></div>
+    <div class="passo"><div class="passo-n">5</div><p>O professor envia o código da turma para o seu WhatsApp.</p></div>
+    <div class="passo"><div class="passo-n" style="background:var(--verde);color:#fff">6</div><p><strong>Você entra e já começa os treinamentos imediatamente.</strong></p></div>
+  </div>
+  <p style="color:#888;font-size:.82em;text-align:center;margin-top:8px;">Se preferir, basta chamar o professor no WhatsApp que ele envia um link de pagamento personalizado.</p>
+
+  <!-- Urgência -->
+  <div class="urgencia-box">
+    <div class="urg-title">⏰ ATENÇÃO</div>
+    <p>Essa condição promocional é por tempo limitado.</p>
+    <p>A Turma Definitiva já está em andamento e os treinamentos são liberados diariamente.</p>
+    <p><strong>Não deixe para depois o treino que pode mudar sua preparação agora.</strong></p>
+  </div>
+
+  <!-- Chamada final -->
+  <div style="text-align:center;padding:30px 0 10px">
+    <p style="color:#ccc;font-size:.95em;line-height:1.8;margin-bottom:20px;">
+      A prova não espera.<br>
+      A IDECAN cobra detalhe.<br>
+      Quem treina todos os dias chega mais forte.<br><br>
+      <strong style="color:var(--ouro)">Entre agora para a Turma Definitiva Tropa de Elite PMES.</strong>
+    </p>
+    <div class="btn-final-wrap" style="justify-content:center">
+      <a href="https://pag.ae/81RpCTE65" target="_blank" class="btn-pagar">🚀 QUERO ENTRAR AGORA</a>
+      <a href="https://wa.me/5585998594643?text=Ol%C3%A1%2C%20Professor%21%20Quero%20entrar%20na%20Turma%20Definitiva%20Tropa%20de%20Elite%20PMES.%20Pode%20me%20enviar%20as%20orienta%C3%A7%C3%B5es%3F" target="_blank" class="btn-wpp">💬 FALAR COM O PROFESSOR</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+(function(){
+  var KEYS = {topics:'t07_topics', q:function(n){return 't07_q_q'+n;}};
+
+  /* ─── NAVEGAÇÃO ─── */
+  window.showScreen = function(name){
+    ['hero','teoria','questoes','revisao','desempenho','turma'].forEach(function(s){
+      var el = document.getElementById('screen-'+s);
+      var nb = document.getElementById('nav-'+s);
+      if(el) el.classList.toggle('active', s===name);
+      if(nb) nb.classList.toggle('active', s===name);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(name==='desempenho') atualizarDesempenho();
+    if(name==='hero') atualizarProg();
+  };
+
+  /* ─── ACCORDION TÓPICOS ─── */
+  window.toggleTopic = function(n){
+    var card = document.getElementById('topic-'+n);
+    if(!card) return;
+    card.classList.toggle('open');
+  };
+
+  window.scrollTopic = function(n){
+    showScreen('teoria');
+    setTimeout(function(){
+      var card = document.getElementById('topic-'+n);
+      if(card){
+        card.classList.add('open');
+        card.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    },100);
+  };
+
+  window.markTopic = function(n){
+    var saved = JSON.parse(localStorage.getItem(KEYS.topics)||'[]');
+    if(saved.indexOf(n)<0) saved.push(n);
+    localStorage.setItem(KEYS.topics, JSON.stringify(saved));
+    var btn = document.getElementById('btn-t'+n);
+    var chk = document.getElementById('chk-'+n);
+    var nav = document.getElementById('tnav-'+n);
+    if(btn){btn.textContent='✓ Concluído';btn.classList.add('marked');btn.disabled=true;}
+    if(chk) chk.classList.add('show');
+    if(nav) nav.classList.add('done');
+    atualizarProg();
+  };
+
+  /* ─── ACCORDION TEXTO QUESTÃO ─── */
+  window.toggleQText = function(n){
+    var card = document.getElementById('qtxt-'+n);
+    if(card) card.classList.toggle('open');
+  };
+
+  /* ─── QUIZ ─── */
+  window.responder = function(qId, letraClicada, letraCorreta){
+    var card = document.getElementById(qId);
+    if(!card || card.dataset.respondida) return;
+    card.dataset.respondida = '1';
+    var isOk = (letraClicada === letraCorreta);
+
+    card.querySelectorAll('.alt').forEach(function(alt){
+      alt.classList.add('bloqueada');
+      var l = alt.dataset.letra;
+      if(l === letraCorreta) alt.classList.add('correta');
+      else if(l === letraClicada && !isOk) alt.classList.add('errada');
+    });
+
+    var qNum = qId.replace('q','');
+    var qi = document.getElementById('qi-'+qId);
+    var qp = document.getElementById('qp-'+qId);
+    if(qi){
+      qi.textContent = isOk ? '✅ Acertou!' : '❌ Errou';
+      qi.classList.remove('ok','err');
+      qi.classList.add(isOk?'ok':'err');
+    }
+    if(qp){
+      qp.textContent = 'Gabarito: ' + letraCorreta.toUpperCase();
+      qp.classList.add(isOk?'ok':'err');
+    }
+
+    var fb = document.getElementById('fb-'+qId);
+    if(fb) fb.classList.add('show');
+
+    localStorage.setItem(KEYS.q(qNum), JSON.stringify({resp:letraClicada,corr:letraCorreta,ok:isOk?1:0}));
+    atualizarProg();
+  };
+
+  /* ─── PROGRESSO (HERO) ─── */
+  function atualizarProg(){
+    var tops = JSON.parse(localStorage.getItem(KEYS.topics)||'[]').length;
+    var qOk = 0, qResp = 0;
+    for(var i=1;i<=7;i++){
+      var s = localStorage.getItem(KEYS.q(i));
+      if(s){ qResp++; var d=JSON.parse(s); if(d.ok) qOk++; }
+    }
+    var total = 3 + 7;
+    var done = tops + qOk;
+    var pct = Math.round((done/total)*100);
+    var pf = document.getElementById('prog-fill');
+    var pt = document.getElementById('prog-txt');
+    if(pf) pf.style.width = pct+'%';
+    if(pt) pt.textContent = done+' / '+total;
+  }
+
+  /* ─── DESEMPENHO ─── */
+  function atualizarDesempenho(){
+    var tops = JSON.parse(localStorage.getItem(KEYS.topics)||'[]').length;
+    var ok=0, err=0, resp=0;
+    for(var i=1;i<=7;i++){
+      var s = localStorage.getItem(KEYS.q(i));
+      if(s){ resp++; var d=JSON.parse(s); if(d.ok) ok++; else err++; }
+    }
+    var pct = resp>0 ? Math.round((ok/7)*100) : 0;
+    var el = function(id){return document.getElementById(id);};
+    if(el('d-pct')) el('d-pct').textContent = pct+'%';
+    if(el('d-ok')) el('d-ok').textContent = ok;
+    if(el('d-err')) el('d-err').textContent = err;
+    if(el('d-top')) el('d-top').textContent = tops+'/3';
+    if(el('d-qr')) el('d-qr').textContent = resp+'/7';
+    if(el('d-fill')) el('d-fill').style.width = pct+'%';
+
+    var cls = '';
+    if(pct>=90) cls='🏆 TROPA DE ELITE';
+    else if(pct>=80) cls='💀 CAVEIRA';
+    else if(pct>=60) cls='⚔️ GUERREIRO';
+    else if(pct>=40) cls='🎖️ OPERACIONAL';
+    else cls='🔰 RECRUTA — Continue treinando!';
+    if(el('d-class')) el('d-class').textContent = cls;
+
+    for(var r=1;r<=5;r++) if(el('rank-'+r)) el('rank-'+r).classList.remove('atual');
+    var ri = pct>=90?1:pct>=80?2:pct>=60?3:pct>=40?4:5;
+    if(el('rank-'+ri)) el('rank-'+ri).classList.add('atual');
+  }
+
+  /* ─── RESETAR ─── */
+  window.resetar = function(){
+    if(!confirm('Resetar todas as respostas e progresso?')) return;
+    localStorage.removeItem(KEYS.topics);
+    for(var i=1;i<=7;i++) localStorage.removeItem(KEYS.q(i));
+    for(var i=1;i<=3;i++){
+      var btn=document.getElementById('btn-t'+i);
+      var chk=document.getElementById('chk-'+i);
+      var nav=document.getElementById('tnav-'+i);
+      if(btn){btn.textContent='✓ Marcar como concluído';btn.classList.remove('marked');btn.disabled=false;}
+      if(chk) chk.classList.remove('show');
+      if(nav) nav.classList.remove('done');
+    }
+    for(var i=1;i<=7;i++){
+      var card=document.getElementById('q'+i);
+      if(!card) continue;
+      delete card.dataset.respondida;
+      card.querySelectorAll('.alt').forEach(function(a){a.classList.remove('bloqueada','correta','errada');});
+      var fb=document.getElementById('fb-q'+i);
+      if(fb) fb.classList.remove('show');
+      var qi=document.getElementById('qi-q'+i);
+      if(qi){qi.textContent='⏳ Não respondida';qi.classList.remove('ok','err');}
+      var qp=document.getElementById('qp-q'+i);
+      if(qp){qp.textContent='';qp.classList.remove('ok','err');}
+    }
+    atualizarDesempenho();
+    atualizarProg();
+  };
+
+  /* ─── INIT ─── */
+  (function init(){
+    var tops = JSON.parse(localStorage.getItem(KEYS.topics)||'[]');
+    tops.forEach(function(n){
+      var btn=document.getElementById('btn-t'+n);
+      var chk=document.getElementById('chk-'+n);
+      var nav=document.getElementById('tnav-'+n);
+      if(btn){btn.textContent='✓ Concluído';btn.classList.add('marked');btn.disabled=true;}
+      if(chk) chk.classList.add('show');
+      if(nav) nav.classList.add('done');
+    });
+    for(var i=1;i<=7;i++){
+      var s=localStorage.getItem(KEYS.q(i));
+      if(!s) continue;
+      var d=JSON.parse(s);
+      var card=document.getElementById('q'+i);
+      if(!card) continue;
+      card.dataset.respondida='1';
+      card.querySelectorAll('.alt').forEach(function(alt){
+        alt.classList.add('bloqueada');
+        var l=alt.dataset.letra;
+        if(l===d.corr) alt.classList.add('correta');
+        else if(l===d.resp&&!d.ok) alt.classList.add('errada');
+      });
+      var qi=document.getElementById('qi-q'+i);
+      var qp=document.getElementById('qp-q'+i);
+      if(qi){qi.textContent=d.ok?'✅ Acertou!':'❌ Errou';qi.classList.add(d.ok?'ok':'err');}
+      if(qp){qp.textContent='Gabarito: '+d.corr.toUpperCase();qp.classList.add(d.ok?'ok':'err');}
+      var fb=document.getElementById('fb-q'+i);
+      if(fb) fb.classList.add('show');
+    }
+    atualizarProg();
+  })();
+
+})();
+</script>
+</body>
+</html>
